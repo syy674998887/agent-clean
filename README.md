@@ -4,13 +4,13 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Audit local storage for Claude (Code, Desktop and Cowork), OpenAI Codex, Google Antigravity (`agy` and the desktop app), Grok (Build and the Grok Bot desktop app), and OpenCode. Check one client or several together for stale project settings, plugin and update leftovers, and files still needed by a session.
+Find leftover installers, incomplete IDE extension installs, unused plugins and stale project settings for Claude (Code, Desktop and Cowork), OpenAI Codex, Google Antigravity (`agy` and Desktop), Grok (Build and Grok Bot) and OpenCode.
 
 ## Quick start
 
-Choose a client that can read the data you want to audit. One installation can audit any supported product that client can access.
+Install once in a client with read access to the files you want to check. It can audit any supported client on the same machine.
 
-For a manual install, download the ZIP and extract it. Copy `SKILL.md` from the extracted folder to `<skills directory>/agent-clean/SKILL.md`, using the directory for your client below. [Download ZIP](https://github.com/syy674998887/agent-clean/archive/refs/heads/main.zip)
+[Download the ZIP](https://github.com/syy674998887/agent-clean/archive/refs/heads/main.zip) and extract it. Copy only the root `SKILL.md` to `<skills directory>/agent-clean/SKILL.md`. Choose the directory for the client running the audit.
 
 | Client | User skills directory | Documentation |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ For a manual install, download the ZIP and extract it. Copy `SKILL.md` from the 
 | Grok Build | `~/.grok/skills/` | [Grok Build skills](https://docs.x.ai/build/features/skills-plugins-marketplaces) |
 | OpenCode | `~/.config/opencode/skills/` | [OpenCode skills](https://opencode.ai/docs/skills/) |
 
-If your client supports installing a skill from GitHub, you can ask it directly.
+If your client supports GitHub installation, you can also ask it directly.
 
 ```text
 Install the skill at the root of https://github.com/syy674998887/agent-clean under the name agent-clean.
@@ -28,11 +28,18 @@ Install the skill at the root of https://github.com/syy674998887/agent-clean und
 
 ## Ask for an audit
 
-- “Use agent-clean to find old project paths in Claude and check which MCP settings still refer to them.”
-- “Use agent-clean to check whether another Codex session still needs this compressed file.”
-- “Use agent-clean to trace the artifacts for an Antigravity conversation I imported from the desktop app.”
-- “Use agent-clean to check a Grok Build session that is missing from search.”
-- “Use agent-clean to find out whether OpenCode still needs these snapshots for undo.”
-- “Use agent-clean to audit the supported agents on this machine. What could I clean up, what should I keep, and why?”
+Check all supported clients, one client or a single setting. General browser and WebView caches, separate management tools and their database backups require an explicit request or a deeper audit.
 
-The audit starts read-only. It checks persistent settings that point into temporary folders and excludes OS temporary files from space estimates. Before cleanup, the agent rechecks each item you select. [Shared audit](SKILL.md#shared-audit) · [Claude](SKILL.md#claude) · [Codex](SKILL.md#openai-codex) · [Antigravity](SKILL.md#google-antigravity) · [Grok](SKILL.md#grok) · [OpenCode](SKILL.md#opencode)
+- “Use agent-clean to list leftover installers and interrupted extension installs. Which files are still needed for updates or rollback?”
+- “I moved a project. Find its old path in Codex trust settings, saved workspaces and MCP commands. What would change if I removed each reference?”
+- “Check whether any Claude jobs still use this plugin version.”
+
+## What to expect
+
+The read-only audit lists **cleanup options**, **items to keep** and **unverified findings** by client. If several paths are hard links to one file, its size counts once and only when all links are selected. The agent checks settings that point to temporary folders but skips OS temp files.
+
+A deeper audit expands the search. Changes require your explicit request. The agent rechecks selected items before acting and verifies the result.
+
+Routine audits skip conversations. If a file may be in use, the agent checks only the relevant session metadata. Session deletion and related residue go through [separate review](SKILL.md#session-handoff).
+
+[Shared audit](SKILL.md#shared-audit) · [Claude](SKILL.md#claude) · [Codex](SKILL.md#openai-codex) · [Antigravity](SKILL.md#google-antigravity) · [Grok](SKILL.md#grok) · [OpenCode](SKILL.md#opencode)

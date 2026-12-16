@@ -4,13 +4,13 @@
 
 [English](README.md) · **简体中文**
 
-盘点 Claude（Code、Desktop 和 Cowork）、OpenAI Codex、Google Antigravity（`agy` 和桌面端）、Grok（Build 和 Grok Bot 桌面端）及 OpenCode 的本地存储。可以单查一个客户端，也可以联合盘点，找出失效的项目配置、插件和更新残留，以及会话仍需使用的文件。
+查找残留安装包、IDE 扩展安装残留、闲置插件和失效的项目配置。支持 Claude（Code、Desktop 和 Cowork）、OpenAI Codex、Google Antigravity（`agy` 和桌面端）、Grok（Build 和 Grok Bot）及 OpenCode。
 
 ## 快速开始
 
-选择能读取待盘点数据的客户端。安装一次即可盘点该客户端有权读取的所有受支持产品。
+在有权读取目标文件的客户端中安装一次，即可盘点本机所有受支持的客户端。
 
-手动安装时，下载并解压 ZIP，从解压后的文件夹中取出 `SKILL.md`，放到 `<技能目录>/agent-clean/SKILL.md`。下表列出了各客户端的技能目录。[下载 ZIP](https://github.com/syy674998887/agent-clean/archive/refs/heads/main.zip)
+[下载 ZIP](https://github.com/syy674998887/agent-clean/archive/refs/heads/main.zip) 并解压。只需把根目录的 `SKILL.md` 复制到 `<技能目录>/agent-clean/SKILL.md`。下表列出各客户端的技能目录。
 
 | 客户端 | 用户技能目录 | 官方说明 |
 | --- | --- | --- |
@@ -28,11 +28,18 @@
 
 ## 发起盘点
 
-- “用 agent-clean 查 Claude 的旧项目路径，看看哪些 MCP 配置还在引用它们。”
-- “用 agent-clean 查这份压缩文件，看看还有哪个 Codex 会话需要它。”
-- “用 agent-clean 查从 Antigravity 桌面端导入 CLI 的那条会话，看看它还引用哪些产物。”
-- “用 agent-clean 检查一条在 Grok Build 里搜不到的会话。”
-- “用 agent-clean 查 OpenCode 撤销工作区修改时是否还需要这些快照。”
-- “用 agent-clean 一起盘点本机受支持的智能体。哪些可以清理，哪些需要保留？请说明原因。”
+可以检查所有受支持的客户端、单个客户端或某项设置。只有指定检查或要求深度盘点时，才会纳入通用浏览器和 WebView 缓存、外围管理工具及其数据库备份。
 
-盘点从只读检查开始。持久配置中指向临时目录的字段也会核对，磁盘占用估算会排除系统临时文件。清理前，智能体会复核你选中的每一项。[共用规则](SKILL.md#shared-audit) · [Claude](SKILL.md#claude) · [Codex](SKILL.md#openai-codex) · [Antigravity](SKILL.md#google-antigravity) · [Grok](SKILL.md#grok) · [OpenCode](SKILL.md#opencode)
+- “用 agent-clean 列出残留安装包和安装中断的 IDE 扩展。哪些文件还要留着更新或回退？”
+- “项目迁移后，Codex 的信任设置、已保存工作区和 MCP 命令里还有哪些旧路径？逐项说明移除的影响。”
+- “检查 Claude 有没有后台任务还在用这个版本的插件。”
+
+## 如何看结果
+
+先只读盘点，按客户端列出**可选清理项**、**保留项**和**待核实项**。多个路径通过硬链接共用同一份文件时，只有选中全部路径才计入可释放空间，且只计算一次。盘点会跳过系统临时文件，仍会检查指向临时目录的持久配置。
+
+深度盘点只扩大检查范围。你明确要求修改具体项目后，智能体会在操作前复核，操作后验证。
+
+常规盘点跳过对话。若文件可能仍被会话使用，只查相关会话的必要信息。会话删除和会话残留进入[单独的处理流程](SKILL.md#session-handoff)。
+
+[共用规则](SKILL.md#shared-audit) · [Claude](SKILL.md#claude) · [Codex](SKILL.md#openai-codex) · [Antigravity](SKILL.md#google-antigravity) · [Grok](SKILL.md#grok) · [OpenCode](SKILL.md#opencode)
