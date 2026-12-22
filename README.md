@@ -28,7 +28,7 @@ Install the skill at the root of https://github.com/syy674998887/agent-clean und
 
 ## Ask for an audit
 
-Check all supported clients, one client or a single setting. General browser and WebView caches, separate management tools and their database backups require an explicit request or a deeper audit.
+Check all supported clients, one client or a single setting. Browser and WebView caches still in use, separate management tools and their database backups require an explicit request or a deeper audit.
 
 - “Use agent-clean to list leftover installers and interrupted extension installs. Which files are still needed for updates or rollback?”
 - “I moved a project. Find its old path in Codex trust settings, saved workspaces and MCP commands. What would change if I removed each reference?”

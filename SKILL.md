@@ -7,8 +7,8 @@ description: Audit local installs of Claude Code, Claude Desktop, Cowork, OpenAI
 
 Start read-only. Apply the [shared checks](#shared-audit) to the requested clients and use only their sections below. Change only the items the user asks you to clean or repair.
 
-- **Scope.** Include client files, related IDE extensions and identifiable remnants of past installs. For a single target, follow only its writers, consumers and recovery copies.
-- **Optional scope.** Check general browser and WebView caches, separate management tools and their database backups only if requested individually or as part of a deeper audit.
+- **Scope.** Include client files, related IDE extensions, client copies an IDE such as Xcode downloads itself, and identifiable remnants of past installs. Also look for them, item by item, in the Trash and in package manager download caches. For a single target, follow only its writers, consumers and recovery copies.
+- **Optional scope.** Check browser and WebView caches that installed apps still use (clients included), separate management tools and their database backups only if requested individually or as part of a deeper audit. Otherwise give only the size of the clients' own caches, as unchecked. Cache folders no installed version uses are in scope.
 - **Sessions.** Skip transcripts, session trees, message indexes and per-session outputs. For a specific dependency, check only relevant metadata on the owning client and host. Follow the [session handoff](#session-handoff) for session requests and residue.
 
 [Claude](#claude) · [OpenAI Codex](#openai-codex) · [Google Antigravity](#google-antigravity) · [Grok](#grok) · [OpenCode](#opencode)
@@ -30,10 +30,10 @@ Read SQLite with normal locking in read-only mode, including committed WAL chang
 - **Versions.** Match executables and downloads to the product, channel, version and launcher. If the version is missing or identifies a shared runtime, check the package manifest or embedded product metadata.
 - **Updates.** Compare the installed version and update result with the selected release, pending manifest and rollback history. Keep active versions and files needed for pending installs, differential updates or recovery. Age, version or identical contents alone cannot prove a copy is redundant.
 - **IDE extensions.** Include hidden staging directories for agent extensions. Check registrations across profiles and launch paths. Verify an incomplete install by checking for a truncated binary or comparing files with the matching package. Offer cleanup only after installation stops and no registration or reference remains.
-- **Plugins.** Match identity, marketplace, profile, enabled settings and install records. Compare process paths and start times with use markers and job restart options. Keep editable sources, plugin data and versions needed by live or blocked jobs. Flag unresolved catalog checks.
+- **Plugins.** Match identity, marketplace, profile, enabled settings and install records. Compare process paths and start times with use markers and job restart options. Keep editable sources, plugin data and versions needed by live or blocked jobs. Offer two leftovers: plugin caches the installed version no longer uses, even with one file per conversation, and the registration and downloaded copy of a marketplace from which no client has a plugin installed or enabled. Do not offer marketplaces a client registers itself. Flag unresolved catalog checks.
 - **Caches and logs.** Check the writer, locks and regeneration source. Separate rotated logs, crash files and abandoned writes from active transfers, backups, mirrors and migrations. Skip OS temp files and folder metadata. Still check persistent settings pointing into temp directories.
-- **Retention.** Check which files the installed client removes automatically and when. Let the client handle eligible files during the retention period. Expiry alone does not prove a file is unused.
-- **User data.** Keep credentials, input history, user downloads, project files, shell snapshots, shared attachments, user outputs and remote data outside routine cleanup. Check suspected caches for user files.
+- **Retention.** Check which files the installed client removes automatically and when. Let the client handle eligible files during the retention period. Expiry, an old access time or a name missing from the program does not by itself prove a file is unused, because systems may not update access times and names can be assembled at run time. Look for a second sign, such as a release note, a replacement file or published source.
+- **User data.** Keep credentials, instructions and skills the user wrote, input history, user downloads, project files, shell snapshots, shared attachments, user outputs and remote data outside routine cleanup. Check suspected caches for user files.
 
 ### Project paths and settings
 
@@ -44,7 +44,13 @@ Read SQLite with normal locking in read-only mode, including committed WAL chang
 
 ### Report and act on selections
 
-**Report.** In the user's language, group findings by client and host into **cleanup options**, **keep** and **unverified**. Identify each option by exact path, version or key. Explain the evidence, proposed action and impact. Report gaps. Redact secrets, account IDs and conversation content.
+**Report.** In the user's language, group findings by client and host, then sort them into the groups below. Identify each option by exact path, version or key. Explain the evidence, proposed action and impact.
+
+- **Keep.** A rule in this file protects the item, something installed or running uses it, it is a recovery copy (including the previous version kept beside the current one), the record of an install still in use names it, or an installed client will remove it by age, by count or at its next run. Give the date or trigger. For items over 1 GB, say what they are for and how the client itself can remove them.
+- **Cleanup options.** Every reason to keep the item was checked and none applies. Mark space that the next update takes back as temporary. Combine options under 1 MB that only delete files into one entry per host, across clients. Give each path, or a name pattern and file count, with its reason.
+- **Unverified.** Name the missing check.
+
+List session handoffs and unchecked areas separately. Redact secrets, account IDs and conversation content.
 
 Separate file size from estimated savings. Resolve aliases and junctions. Count data once by filesystem identity (volume and file ID on Windows), only if all hard links are selected. Removing a junction frees no target data. Mark uncertain savings unknown.
 
